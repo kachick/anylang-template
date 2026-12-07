@@ -28,9 +28,7 @@ jobs:
           persist-credentials: false
       - uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # v1.1.0
         with:
-          # access-tokens: Prevent GitHub API rate limiting during `nix run github:`
           extra-conf: |
-            access-tokens = github.com=${{ github.token }}
             extra-substituters = https://kachick.cachix.org
             extra-trusted-public-keys = kachick.cachix.org-1:7giZGKW03gPFkbde09JNpDKCbDGGwBuU/Z11W/jUtEQ=
       - name: Install direnv
